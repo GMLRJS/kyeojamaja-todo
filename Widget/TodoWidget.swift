@@ -106,5 +106,10 @@ struct TodoWidget: Widget {
 
 @main
 struct KyeonjaWidgetBundle: WidgetBundle {
-    var body: some Widget { TodoWidget() }
+    var body: some Widget {
+        TodoWidget()
+        if #available(iOS 18.0, *) {
+            AddTodoControl()
+        }
+    }
 }

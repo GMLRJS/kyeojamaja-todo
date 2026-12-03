@@ -1,4 +1,5 @@
 import Foundation
+import WidgetKit
 
 /// 앱·위젯·스크린타임 감지가 함께 쓰는 저장소 (App Group).
 enum SharedData {
@@ -35,6 +36,15 @@ enum SharedData {
         var snap = load() ?? Snapshot()
         change(&snap)
         save(snap)
+    }
+
+    /// 앱이 켜져 있을 때 메모리 속 목록을 다시 읽게 하는 연결고리 (앱이 채워 둔다).
+    static var onExternalChange: (() -> Void)?
+
+    /// 앱 밖(단축어·위젯)에서 바꾼 뒤 부른다.
+    static func changed() {
+        WidgetCenter.shared.reloadAllTimelines()
+        onExternalChange?()
     }
 
     static func pendingTodos() -> [TodoItem] {

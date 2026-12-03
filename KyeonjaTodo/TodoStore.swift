@@ -17,6 +17,10 @@ final class TodoStore: ObservableObject {
     private init() {
         migrateOldFile()
         reload()
+        // 단축어로 앱 밖에서 추가·수정하면 켜져 있는 앱 화면에도 바로 반영.
+        SharedData.onExternalChange = {
+            Task { @MainActor in TodoStore.shared.reload() }
+        }
     }
 
     /// 첫 버전은 앱 전용 폴더에 저장했다 → 위젯도 읽게 공용 폴더로 옮긴다.

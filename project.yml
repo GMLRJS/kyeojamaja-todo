@@ -66,6 +66,7 @@ targets:
       - Widget
       - path: Shared/Models.swift
       - path: Shared/SharedData.swift
+      - path: Shared/TodoIntents.swift
     info:
       path: Widget/Info.plist
       properties:
