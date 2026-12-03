@@ -9,7 +9,7 @@ final class Monitor: DeviceActivityMonitor {
         ScreenTimeWatch.rearm(activity)
 
         let pending = SharedData.pendingTodos()
-        guard !pending.isEmpty, ScreenTimeWatch.takeCooldown(activity) else { return }
+        guard !pending.isEmpty, AlertSettings.take(activity.rawValue) else { return }
 
         let content = UNMutableNotificationContent()
         content.title = "켜자마자 · 아직 안 한 거"

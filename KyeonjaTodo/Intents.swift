@@ -38,7 +38,7 @@ struct LinkedAppQuery: EntityQuery {
 struct CheckTodosIntent: AppIntent {
     static var title: LocalizedStringResource = "할 일 확인"
     static var description = IntentDescription(
-        "안 끝난 할 일이 있으면 알림으로 띄워요. 같은 앱은 30분에 한 번만 알려요."
+        "안 끝난 할 일이 있으면 알림으로 띄워요. 정해 둔 간격(기본 30분)에 한 번만 알려요."
     )
     static var openAppWhenRun = false
 

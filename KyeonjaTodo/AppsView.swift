@@ -14,6 +14,8 @@ struct AppsView: View {
     @State private var selection = ScreenTimeWatch.loadSelection()
     @State private var showPicker = false
     @State private var screenTimeError: String?
+    @AppStorage(AlertSettings.minutesKey, store: SharedData.defaults) private var alertMinutes = 30
+    @AppStorage(AlertSettings.perAppKey, store: SharedData.defaults) private var alertPerApp = true
 
     private var addable: [LinkedApp] {
         LinkedApp.presets.filter { p in !store.apps.contains { $0.id == p.id } }
@@ -60,6 +62,24 @@ struct AppsView: View {
                     Text("할 일이 뜰 앱")
                 } footer: {
                     Text("고른 앱을 켜고 몇 초 지나면 남은 할 일이 알림으로 떠요. 처음 한 번 스크린타임 허용만 누르면 돼요.")
+                }
+
+                Section {
+                    Picker("알림 간격", selection: $alertMinutes) {
+                        ForEach(AlertSettings.choices, id: \.self) { m in
+                            Text(AlertSettings.label(m)).tag(m)
+                        }
+                    }
+                    Picker("간격 세는 법", selection: $alertPerApp) {
+                        Text("앱마다 따로").tag(true)
+                        Text("모든 앱 합쳐서").tag(false)
+                    }
+                } header: {
+                    Text("알림 간격")
+                } footer: {
+                    Text(alertPerApp
+                         ? "인스타를 켜서 알림이 왔어도 유튜브를 켜면 또 와요. 같은 앱은 \(AlertSettings.label(alertMinutes))에 한 번."
+                         : "어느 앱에서든 알림이 한 번 오면 \(AlertSettings.label(alertMinutes)) 동안은 다른 앱을 켜도 안 와요.")
                 }
 
                 Section {
@@ -174,7 +194,7 @@ struct AppGuideView: View {
             } header: {
                 Text("\(app.name)을 켤 때 할 일 띄우기")
             } footer: {
-                Text("아이폰은 다른 앱이 켜지는 걸 직접 알 수 없어서, 단축어 자동화가 대신 알려줘요. 같은 앱은 30분에 한 번만 알림이 와요.")
+                Text("아이폰은 다른 앱이 켜지는 걸 직접 알 수 없어서, 단축어 자동화가 대신 알려줘요. 알림 간격은 앞 화면에서 바꿀 수 있어요.")
             }
 
             Section {

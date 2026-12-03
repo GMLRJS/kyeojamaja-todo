@@ -110,11 +110,4 @@ final class TodoStore: ObservableObject {
     func moveApps(from source: IndexSet, to destination: Int) {
         apps.move(fromOffsets: source, toOffset: destination)
     }
-
-    // MARK: 알림 기록
-
-    func markNotified(_ appID: String) {
-        lastNotified[appID] = Date()
-        save()
-    }
 }

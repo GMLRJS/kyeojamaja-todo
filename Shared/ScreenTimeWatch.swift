@@ -7,8 +7,6 @@ import Foundation
 enum ScreenTimeWatch {
     /// 몇 초 쓰면 알릴지. 너무 짧으면 애플이 무시한다는 말이 있어 실제 폰에서 재 볼 값.
     static let threshold = DateComponents(second: 3)
-    /// 같은 앱은 30분에 한 번만.
-    static let cooldown: TimeInterval = 30 * 60
 
     static let eventName = DeviceActivityEvent.Name("opened")
     static let prefix = "kyeonja.watch."
@@ -64,17 +62,5 @@ enum ScreenTimeWatch {
         guard !events.isEmpty else { return }
         center.stopMonitoring([activity])
         try? center.startMonitoring(activity, during: schedule, events: events)
-    }
-
-    /// 30분이 지났으면 true를 돌려주고 시각을 남긴다.
-    static func takeCooldown(_ activity: DeviceActivityName) -> Bool {
-        let key = "lastNotified." + activity.rawValue
-        let now = Date()
-        if let last = SharedData.defaults.object(forKey: key) as? Date,
-           now.timeIntervalSince(last) < cooldown {
-            return false
-        }
-        SharedData.defaults.set(now, forKey: key)
-        return true
     }
 }
