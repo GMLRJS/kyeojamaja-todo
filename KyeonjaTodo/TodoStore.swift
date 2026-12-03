@@ -1,7 +1,8 @@
 import Foundation
 import SwiftUI
+import WidgetKit
 
-/// 할 일·연결한 앱·마지막 알림 시각을 기기 안 JSON 파일 하나에 저장한다.
+/// 할 일·연결한 앱·마지막 알림 시각을 App Group 안 JSON 파일 하나에 저장한다. (위젯과 같이 씀)
 /// 단축어 동작(App Intent)도 같은 앱 프로세스에서 돌기 때문에 이 객체를 그대로 쓴다.
 @MainActor
 final class TodoStore: ObservableObject {
@@ -11,36 +12,37 @@ final class TodoStore: ObservableObject {
     @Published var apps: [LinkedApp] = [] { didSet { save() } }
     private(set) var lastNotified: [String: Date] = [:]
 
-    private struct Snapshot: Codable {
-        var todos: [TodoItem]
-        var apps: [LinkedApp]
-        var lastNotified: [String: Date]
-    }
-
-    private let fileURL = FileManager.default
-        .urls(for: .documentDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("kyeonja.json")
     private var loading = false
 
-    private init() { load() }
+    private init() {
+        migrateOldFile()
+        reload()
+    }
 
-    private func load() {
+    /// 첫 버전은 앱 전용 폴더에 저장했다 → 위젯도 읽게 공용 폴더로 옮긴다.
+    private func migrateOldFile() {
+        let old = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("kyeonja.json")
+        let fm = FileManager.default
+        if fm.fileExists(atPath: old.path), !fm.fileExists(atPath: SharedData.dataURL.path) {
+            try? fm.copyItem(at: old, to: SharedData.dataURL)
+        }
+    }
+
+    /// 위젯에서 체크·삭제한 걸 반영할 때도 부른다.
+    func reload() {
         loading = true
         defer { loading = false }
-        if let data = try? Data(contentsOf: fileURL),
-           let snap = try? JSONDecoder().decode(Snapshot.self, from: data) {
-            todos = snap.todos
-            apps = snap.apps
-            lastNotified = snap.lastNotified
-        }
+        let snap = SharedData.load() ?? SharedData.Snapshot()
+        if snap.todos != todos { todos = snap.todos }
+        if snap.apps != apps { apps = snap.apps }
+        lastNotified = snap.lastNotified
     }
 
     private func save() {
         guard !loading else { return }
-        let snap = Snapshot(todos: todos, apps: apps, lastNotified: lastNotified)
-        if let data = try? JSONEncoder().encode(snap) {
-            try? data.write(to: fileURL, options: .atomic)
-        }
+        SharedData.save(SharedData.Snapshot(todos: todos, apps: apps, lastNotified: lastNotified))
+        WidgetCenter.shared.reloadAllTimelines()
     }
 
     // MARK: 할 일

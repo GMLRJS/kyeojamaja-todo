@@ -59,6 +59,7 @@ struct ContentView: View {
             .sheet(item: $editing) { todo in
                 EditTodoView(todo: todo).environmentObject(store)
             }
+            .onOpenURL(perform: openFromWidget)
         }
     }
 
@@ -107,6 +108,24 @@ struct ContentView: View {
         .padding(.bottom, 8)
         .padding(.top, 4)
         .background(.bar)
+    }
+
+    /// 위젯의 + → kyeonja://add, 할 일 글자 → kyeonja://edit/<id>
+    private func openFromWidget(_ url: URL) {
+        guard url.scheme == "kyeonja" else { return }
+        store.reload()
+        switch url.host {
+        case "add":
+            showApps = false
+            editing = nil
+            inputFocused = true
+        case "edit":
+            let id = url.lastPathComponent
+            showApps = false
+            editing = store.todos.first { $0.id.uuidString == id }
+        default:
+            break
+        }
     }
 
     private func add() {

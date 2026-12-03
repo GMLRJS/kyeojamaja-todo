@@ -2,25 +2,82 @@ name: KyeonjaTodo
 options:
   bundleIdPrefix: dev.kyeonja
   deploymentTarget:
-    iOS: "17.0"
+    iOS: "17.4"
 settings:
   base:
     SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: 49X7FJ98F4
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
 targets:
   KyeonjaTodo:
     type: application
     platform: iOS
-    sources: [KyeonjaTodo]
+    sources: [KyeonjaTodo, Shared]
+    dependencies:
+      - target: KyeonjaMonitor
+      - target: KyeonjaWidget
+    info:
+      path: KyeonjaTodo/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: dev.kyeonja.app7341
+            CFBundleURLSchemes: [kyeonja]
+    entitlements:
+      path: KyeonjaTodo/KyeonjaTodo.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.dev.kyeonja.app7341]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.kyeonja.app7341
         GENERATE_INFOPLIST_FILE: YES
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: "1"
         TARGETED_DEVICE_FAMILY: "1"
-        CODE_SIGN_STYLE: Automatic
-        DEVELOPMENT_TEAM: 49X7FJ98F4
         INFOPLIST_KEY_CFBundleDisplayName: 켜자마자
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+  KyeonjaMonitor:
+    type: app-extension
+    platform: iOS
+    sources: [Monitor, Shared]
+    info:
+      path: Monitor/Info.plist
+      properties:
+        CFBundleDisplayName: 켜자마자 감지
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.deviceactivity.monitor-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).Monitor
+    entitlements:
+      path: Monitor/Monitor.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.security.application-groups: [group.dev.kyeonja.app7341]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.kyeonja.app7341.monitor
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+  KyeonjaWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Widget
+      - path: Shared/Models.swift
+      - path: Shared/SharedData.swift
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: 켜자마자
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Widget/Widget.entitlements
+      properties:
+        com.apple.security.application-groups: [group.dev.kyeonja.app7341]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.kyeonja.app7341.widget
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"

@@ -5,12 +5,17 @@ import UserNotifications
 struct KyeonjaApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
     @StateObject private var store = TodoStore.shared
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(store)
                 .task { await Notifier.requestPermission() }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // 위젯에서 바꾼 걸 앱으로 돌아올 때 반영.
+            if phase == .active { store.reload() }
         }
     }
 }

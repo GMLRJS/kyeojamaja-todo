@@ -1,3 +1,4 @@
+import FamilyControls
 import SwiftUI
 import UserNotifications
 
@@ -10,6 +11,9 @@ struct AppsView: View {
     @State private var showCustom = false
     @State private var customName = ""
     @State private var customEmoji = ""
+    @State private var selection = ScreenTimeWatch.loadSelection()
+    @State private var showPicker = false
+    @State private var screenTimeError: String?
 
     private var addable: [LinkedApp] {
         LinkedApp.presets.filter { p in !store.apps.contains { $0.id == p.id } }
@@ -34,8 +38,33 @@ struct AppsView: View {
                 }
 
                 Section {
+                    if selection.applicationTokens.isEmpty && selection.categoryTokens.isEmpty {
+                        Text("아직 고른 앱이 없어요.")
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
+                    ForEach(Array(selection.applicationTokens), id: \.self) { token in
+                        Label(token)
+                    }
+                    ForEach(Array(selection.categoryTokens), id: \.self) { token in
+                        Label(token)
+                    }
+                    Button {
+                        Task { await pickApps() }
+                    } label: {
+                        Label("앱 고르기", systemImage: "checklist")
+                    }
+                    if let screenTimeError {
+                        Text(screenTimeError).font(.callout).foregroundStyle(.red)
+                    }
+                } header: {
+                    Text("할 일이 뜰 앱")
+                } footer: {
+                    Text("고른 앱을 켜고 몇 초 지나면 남은 할 일이 알림으로 떠요. 처음 한 번 스크린타임 허용만 누르면 돼요.")
+                }
+
+                Section {
                     if store.apps.isEmpty {
-                        Text("아직 없어요. 아래에서 할 일을 띄울 앱을 추가하세요.")
+                        Text("단축어로 연결한 앱이 없어요.")
                             .font(.callout).foregroundStyle(.secondary)
                     }
                     ForEach(store.apps) { app in
@@ -50,12 +79,12 @@ struct AppsView: View {
                     }
                     .onMove(perform: store.moveApps)
                 } header: {
-                    Text("할 일이 뜰 앱")
+                    Text("켜자마자 바로 뜨게 하기 (단축어, 선택)")
                 } footer: {
-                    Text("여기 추가한 앱을 켤 때만 남은 할 일이 떠요. 앱을 눌러 단축어 연결 방법을 보세요. 앱마다 한 번만 하면 돼요.")
+                    Text("위 방식은 몇 초 늦게 떠요. 켜는 순간 바로 뜨길 원하는 앱만 여기 추가하고 단축어를 연결하세요. 앱을 누르면 방법이 나와요.")
                 }
 
-                Section("앱 추가") {
+                Section("단축어용 앱 추가") {
                     ForEach(addable) { app in
                         Button {
                             store.addApp(app)
@@ -86,6 +115,28 @@ struct AppsView: View {
                 Button("취소", role: .cancel) { customName = ""; customEmoji = "" }
             }
             .task { notificationsAllowed = await Notifier.isAllowed() }
+            .familyActivityPicker(
+                headerText: "할 일을 띄울 앱을 골라요",
+                isPresented: $showPicker,
+                selection: $selection
+            )
+            .onChange(of: selection) { _, newValue in
+                ScreenTimeWatch.saveSelection(newValue)
+                ScreenTimeWatch.restartAll()
+            }
+        }
+    }
+
+    /// 처음이면 스크린타임 허용을 받고, 앱 고르는 창을 연다.
+    private func pickApps() async {
+        do {
+            if AuthorizationCenter.shared.authorizationStatus != .approved {
+                try await AuthorizationCenter.shared.requestAuthorization(for: .individual)
+            }
+            screenTimeError = nil
+            showPicker = true
+        } catch {
+            screenTimeError = "스크린타임 허용이 안 됐어요. 설정 → 스크린타임이 켜져 있는지 확인해 주세요."
         }
     }
 }

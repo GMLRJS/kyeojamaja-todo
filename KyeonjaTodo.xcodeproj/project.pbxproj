@@ -7,24 +7,81 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0C6E0AC4A293467D436AE800 /* KyeonjaWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 30E568B5130D3C7497E984C3 /* KyeonjaWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		12B8A73EFEF987AE70B1AD5C /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2251EBD0BCEF643987BF63A7 /* Models.swift */; };
 		1E4738DF5640C4CC7D78B369 /* KyeonjaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E5175C7624EDA88E40BD42A /* KyeonjaApp.swift */; };
 		43E80B6229FA2834C5FCC72A /* Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC38D8C4121D928F01C86A8B /* Intents.swift */; };
-		99191131C03C7E988C250047 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1F1F504C2E627C2C664D44E /* Models.swift */; };
+		59B5D521EECFAEDEB705EC35 /* ScreenTimeWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27AA95EA1CEE17A98E85DFC0 /* ScreenTimeWatch.swift */; };
+		667482AABF2505C518A3E463 /* WidgetIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58AE964633EC561FAD66ED54 /* WidgetIntents.swift */; };
+		6F6146F720BDB1FC4947A095 /* ScreenTimeWatch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27AA95EA1CEE17A98E85DFC0 /* ScreenTimeWatch.swift */; };
+		7DD25DB52DD7C97CE1C10D99 /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492918F2E589EB19FE13C4DB /* SharedData.swift */; };
+		861C69ECA98F46E381D7CA3B /* Monitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DED9F5009420719922C64A1 /* Monitor.swift */; };
+		912EFC5D2C67263A8A210B38 /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492918F2E589EB19FE13C4DB /* SharedData.swift */; };
+		978681DEA6C3339405502569 /* KyeonjaMonitor.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = FE983B8CB23A425620E005D8 /* KyeonjaMonitor.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		9CB0E5A5EB3508A0A70CF5D0 /* TodoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97126DFAC8CE1F69E686AF3E /* TodoWidget.swift */; };
 		A60AE411A717567F0991B2FD /* TodoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96DFC56F72DAD931D7083F2C /* TodoStore.swift */; };
+		BCF673B54510201814D242D6 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2251EBD0BCEF643987BF63A7 /* Models.swift */; };
 		CFE91881249981D086FAAA0B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96D0632F42EFE36F8A3D013A /* ContentView.swift */; };
+		D01D30CE69535E72779EF0FE /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2251EBD0BCEF643987BF63A7 /* Models.swift */; };
+		D4A66B5071C151E0F3736B80 /* SharedData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 492918F2E589EB19FE13C4DB /* SharedData.swift */; };
 		F581A7C487B3834370C86C90 /* AppsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA83F5C94AEDB0DAA51C9417 /* AppsView.swift */; };
 		FBAEE733C971542B63948610 /* Notifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F9085FA3C8F29EF826228E5 /* Notifier.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		3642223A22EAABFBA2717F39 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3B969F7A25E906662B01E1DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C859CBD1C6E0F467B9DD9878;
+			remoteInfo = KyeonjaMonitor;
+		};
+		C6CCFF9C2A694A7AFE48331F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3B969F7A25E906662B01E1DC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 7ABFB7F356EE33D0F8703D38;
+			remoteInfo = KyeonjaWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		BE82A5E5258444A40697B5FD /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				978681DEA6C3339405502569 /* KyeonjaMonitor.appex in Embed Foundation Extensions */,
+				0C6E0AC4A293467D436AE800 /* KyeonjaWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		1E5175C7624EDA88E40BD42A /* KyeonjaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KyeonjaApp.swift; sourceTree = "<group>"; };
+		2251EBD0BCEF643987BF63A7 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		27AA95EA1CEE17A98E85DFC0 /* ScreenTimeWatch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTimeWatch.swift; sourceTree = "<group>"; };
+		2D5730CE9F6C20FAEEDFEEA7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		30E568B5130D3C7497E984C3 /* KyeonjaWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KyeonjaWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		4434CB5D063B2D51CDA76CE2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		492918F2E589EB19FE13C4DB /* SharedData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedData.swift; sourceTree = "<group>"; };
+		56A1688B491F03D1DD1FBDC9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		58AE964633EC561FAD66ED54 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
 		5F9085FA3C8F29EF826228E5 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Notifier.swift; sourceTree = "<group>"; };
 		7BCD1CDA3FF1C9EA23CE7868 /* KyeonjaTodo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = KyeonjaTodo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		805175780E5ED88A1BE62053 /* Monitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Monitor.entitlements; sourceTree = "<group>"; };
+		8DED9F5009420719922C64A1 /* Monitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Monitor.swift; sourceTree = "<group>"; };
+		94890ACF79040ABF66B50168 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
 		96D0632F42EFE36F8A3D013A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		96DFC56F72DAD931D7083F2C /* TodoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoStore.swift; sourceTree = "<group>"; };
-		B1F1F504C2E627C2C664D44E /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		97126DFAC8CE1F69E686AF3E /* TodoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodoWidget.swift; sourceTree = "<group>"; };
+		B9567743FB4292AFA4CDBE1A /* KyeonjaTodo.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = KyeonjaTodo.entitlements; sourceTree = "<group>"; };
 		BA83F5C94AEDB0DAA51C9417 /* AppsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppsView.swift; sourceTree = "<group>"; };
 		EC38D8C4121D928F01C86A8B /* Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intents.swift; sourceTree = "<group>"; };
+		FE983B8CB23A425620E005D8 /* KyeonjaMonitor.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = KyeonjaMonitor.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -32,14 +89,50 @@
 			isa = PBXGroup;
 			children = (
 				EE07368858EDD45E77D5D42A /* KyeonjaTodo */,
+				A4EA4C267D690B7DC0BA9147 /* Monitor */,
+				C64EEE8EBC001396A8110D19 /* Shared */,
+				38440D552D0482174B486922 /* Widget */,
 				D33D3789E1F4D1648AEB77ED /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		38440D552D0482174B486922 /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				2D5730CE9F6C20FAEEDFEEA7 /* Info.plist */,
+				97126DFAC8CE1F69E686AF3E /* TodoWidget.swift */,
+				94890ACF79040ABF66B50168 /* Widget.entitlements */,
+				58AE964633EC561FAD66ED54 /* WidgetIntents.swift */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
+		A4EA4C267D690B7DC0BA9147 /* Monitor */ = {
+			isa = PBXGroup;
+			children = (
+				56A1688B491F03D1DD1FBDC9 /* Info.plist */,
+				805175780E5ED88A1BE62053 /* Monitor.entitlements */,
+				8DED9F5009420719922C64A1 /* Monitor.swift */,
+			);
+			path = Monitor;
+			sourceTree = "<group>";
+		};
+		C64EEE8EBC001396A8110D19 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				2251EBD0BCEF643987BF63A7 /* Models.swift */,
+				27AA95EA1CEE17A98E85DFC0 /* ScreenTimeWatch.swift */,
+				492918F2E589EB19FE13C4DB /* SharedData.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		D33D3789E1F4D1648AEB77ED /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				FE983B8CB23A425620E005D8 /* KyeonjaMonitor.appex */,
 				7BCD1CDA3FF1C9EA23CE7868 /* KyeonjaTodo.app */,
+				30E568B5130D3C7497E984C3 /* KyeonjaWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -49,9 +142,10 @@
 			children = (
 				BA83F5C94AEDB0DAA51C9417 /* AppsView.swift */,
 				96D0632F42EFE36F8A3D013A /* ContentView.swift */,
+				4434CB5D063B2D51CDA76CE2 /* Info.plist */,
 				EC38D8C4121D928F01C86A8B /* Intents.swift */,
 				1E5175C7624EDA88E40BD42A /* KyeonjaApp.swift */,
-				B1F1F504C2E627C2C664D44E /* Models.swift */,
+				B9567743FB4292AFA4CDBE1A /* KyeonjaTodo.entitlements */,
 				5F9085FA3C8F29EF826228E5 /* Notifier.swift */,
 				96DFC56F72DAD931D7083F2C /* TodoStore.swift */,
 			);
@@ -66,10 +160,13 @@
 			buildConfigurationList = 54E1CB196542881B7BD9F2DD /* Build configuration list for PBXNativeTarget "KyeonjaTodo" */;
 			buildPhases = (
 				3C2300D17BE77C00745A9C4C /* Sources */,
+				BE82A5E5258444A40697B5FD /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				D8BA75AEE262CC9B2B6E12BB /* PBXTargetDependency */,
+				4ED8B9E8BD4E319BB56F6661 /* PBXTargetDependency */,
 			);
 			name = KyeonjaTodo;
 			packageProductDependencies = (
@@ -77,6 +174,40 @@
 			productName = KyeonjaTodo;
 			productReference = 7BCD1CDA3FF1C9EA23CE7868 /* KyeonjaTodo.app */;
 			productType = "com.apple.product-type.application";
+		};
+		7ABFB7F356EE33D0F8703D38 /* KyeonjaWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 58CBD6B59438AA4F24E202B5 /* Build configuration list for PBXNativeTarget "KyeonjaWidget" */;
+			buildPhases = (
+				1FF07AC125580B4802B5FA2D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KyeonjaWidget;
+			packageProductDependencies = (
+			);
+			productName = KyeonjaWidget;
+			productReference = 30E568B5130D3C7497E984C3 /* KyeonjaWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C859CBD1C6E0F467B9DD9878 /* KyeonjaMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05982CC1D179DCAB69537C51 /* Build configuration list for PBXNativeTarget "KyeonjaMonitor" */;
+			buildPhases = (
+				3192C22BCF6CC64C4BAB949D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KyeonjaMonitor;
+			packageProductDependencies = (
+			);
+			productName = KyeonjaMonitor;
+			productReference = FE983B8CB23A425620E005D8 /* KyeonjaMonitor.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -88,6 +219,14 @@
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
 					4E0448E90EBC7D105363BBFC = {
+						DevelopmentTeam = 49X7FJ98F4;
+						ProvisioningStyle = Automatic;
+					};
+					7ABFB7F356EE33D0F8703D38 = {
+						DevelopmentTeam = 49X7FJ98F4;
+						ProvisioningStyle = Automatic;
+					};
+					C859CBD1C6E0F467B9DD9878 = {
 						DevelopmentTeam = 49X7FJ98F4;
 						ProvisioningStyle = Automatic;
 					};
@@ -108,11 +247,35 @@
 			projectRoot = "";
 			targets = (
 				4E0448E90EBC7D105363BBFC /* KyeonjaTodo */,
+				C859CBD1C6E0F467B9DD9878 /* KyeonjaMonitor */,
+				7ABFB7F356EE33D0F8703D38 /* KyeonjaWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1FF07AC125580B4802B5FA2D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D01D30CE69535E72779EF0FE /* Models.swift in Sources */,
+				D4A66B5071C151E0F3736B80 /* SharedData.swift in Sources */,
+				9CB0E5A5EB3508A0A70CF5D0 /* TodoWidget.swift in Sources */,
+				667482AABF2505C518A3E463 /* WidgetIntents.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3192C22BCF6CC64C4BAB949D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				12B8A73EFEF987AE70B1AD5C /* Models.swift in Sources */,
+				861C69ECA98F46E381D7CA3B /* Monitor.swift in Sources */,
+				59B5D521EECFAEDEB705EC35 /* ScreenTimeWatch.swift in Sources */,
+				912EFC5D2C67263A8A210B38 /* SharedData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3C2300D17BE77C00745A9C4C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -121,15 +284,47 @@
 				CFE91881249981D086FAAA0B /* ContentView.swift in Sources */,
 				43E80B6229FA2834C5FCC72A /* Intents.swift in Sources */,
 				1E4738DF5640C4CC7D78B369 /* KyeonjaApp.swift in Sources */,
-				99191131C03C7E988C250047 /* Models.swift in Sources */,
+				BCF673B54510201814D242D6 /* Models.swift in Sources */,
 				FBAEE733C971542B63948610 /* Notifier.swift in Sources */,
+				6F6146F720BDB1FC4947A095 /* ScreenTimeWatch.swift in Sources */,
+				7DD25DB52DD7C97CE1C10D99 /* SharedData.swift in Sources */,
 				A60AE411A717567F0991B2FD /* TodoStore.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		4ED8B9E8BD4E319BB56F6661 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 7ABFB7F356EE33D0F8703D38 /* KyeonjaWidget */;
+			targetProxy = C6CCFF9C2A694A7AFE48331F /* PBXContainerItemProxy */;
+		};
+		D8BA75AEE262CC9B2B6E12BB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C859CBD1C6E0F467B9DD9878 /* KyeonjaMonitor */;
+			targetProxy = 3642223A22EAABFBA2717F39 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		0C5A161ABCC4AF574E139360 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Monitor/Monitor.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Monitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.kyeonja.app7341.monitor;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		0E54E01E89EA5A5714654D4C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -163,8 +358,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -181,7 +379,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -197,11 +396,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KyeonjaTodo/KyeonjaTodo.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KyeonjaTodo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "켜자마자";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -210,8 +408,41 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.kyeonja.app7341;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		523A50F8E9D083D39F25D597 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.kyeonja.app7341.widget;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		61BDC5C21266CBA0BB658BE6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Widget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.kyeonja.app7341.widget;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -250,8 +481,11 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -262,7 +496,8 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -277,11 +512,10 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = KyeonjaTodo/KyeonjaTodo.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 49X7FJ98F4;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = KyeonjaTodo/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "켜자마자";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -290,8 +524,24 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.kyeonja.app7341;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F6575AE0B24527988CA41905 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Monitor/Monitor.entitlements;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Monitor/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.kyeonja.app7341.monitor;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
@@ -300,11 +550,29 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		05982CC1D179DCAB69537C51 /* Build configuration list for PBXNativeTarget "KyeonjaMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6575AE0B24527988CA41905 /* Debug */,
+				0C5A161ABCC4AF574E139360 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		54E1CB196542881B7BD9F2DD /* Build configuration list for PBXNativeTarget "KyeonjaTodo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7194063096EFD823E45635E9 /* Debug */,
 				115BF862AF9F905D94CBDB48 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		58CBD6B59438AA4F24E202B5 /* Build configuration list for PBXNativeTarget "KyeonjaWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				523A50F8E9D083D39F25D597 /* Debug */,
+				61BDC5C21266CBA0BB658BE6 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
