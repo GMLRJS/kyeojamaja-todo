@@ -24,7 +24,7 @@ enum Notifier {
     @MainActor
     @discardableResult
     static func fire(for app: LinkedApp, store: TodoStore, force: Bool = false) async -> Outcome {
-        let pending = store.pending(for: app.id)
+        let pending = store.pendingTodos
         guard !pending.isEmpty else { return .nothingPending }
 
         if !force, let last = store.lastNotified[app.id],

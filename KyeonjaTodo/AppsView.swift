@@ -1,7 +1,7 @@
 import SwiftUI
 import UserNotifications
 
-/// 연결한 앱 목록 + 추가 + 앱별 단축어 연결 안내.
+/// 할 일이 뜰 앱 목록 + 추가 + 앱별 단축어 연결 안내.
 struct AppsView: View {
     @EnvironmentObject private var store: TodoStore
     @Environment(\.dismiss) private var dismiss
@@ -34,18 +34,15 @@ struct AppsView: View {
                 }
 
                 Section {
+                    if store.apps.isEmpty {
+                        Text("아직 없어요. 아래에서 할 일을 띄울 앱을 추가하세요.")
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
                     ForEach(store.apps) { app in
                         NavigationLink {
                             AppGuideView(app: app).environmentObject(store)
                         } label: {
-                            HStack {
-                                Text(app.label)
-                                Spacer()
-                                let n = store.pending(for: app.id).count
-                                if n > 0 {
-                                    Text("\(n)개 남음").font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
+                            Text(app.label)
                         }
                     }
                     .onDelete { offsets in
@@ -53,9 +50,9 @@ struct AppsView: View {
                     }
                     .onMove(perform: store.moveApps)
                 } header: {
-                    Text("연결한 앱")
+                    Text("할 일이 뜰 앱")
                 } footer: {
-                    Text("앱을 눌러 단축어 연결 방법을 보세요. 앱마다 한 번만 하면 돼요.")
+                    Text("여기 추가한 앱을 켤 때만 남은 할 일이 떠요. 앱을 눌러 단축어 연결 방법을 보세요. 앱마다 한 번만 하면 돼요.")
                 }
 
                 Section("앱 추가") {
@@ -73,7 +70,7 @@ struct AppsView: View {
                     }
                 }
             }
-            .navigationTitle("앱 연결")
+            .navigationTitle("할 일이 뜰 앱")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) { EditButton() }
@@ -124,7 +121,7 @@ struct AppGuideView: View {
                     .padding(.vertical, 2)
                 }
             } header: {
-                Text("\(app.name)을 켤 때 알려주게 하기")
+                Text("\(app.name)을 켤 때 할 일 띄우기")
             } footer: {
                 Text("아이폰은 다른 앱이 켜지는 걸 직접 알 수 없어서, 단축어 자동화가 대신 알려줘요. 같은 앱은 30분에 한 번만 알림이 와요.")
             }
@@ -141,7 +138,7 @@ struct AppGuideView: View {
                         switch await Notifier.fire(for: app, store: store, force: true) {
                         case .sent: previewMessage = nil
                         case .nothingPending:
-                            previewMessage = "\(app.name)에 묶인 안 끝난 할 일이 없어서 알림이 안 와요. 할 일을 하나 적고 다시 눌러 보세요."
+                            previewMessage = "남은 할 일이 없어서 알림이 안 와요. 할 일을 하나 적고 다시 눌러 보세요."
                         case .coolingDown: previewMessage = nil
                         }
                     }

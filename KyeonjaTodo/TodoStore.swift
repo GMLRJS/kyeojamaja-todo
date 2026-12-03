@@ -32,8 +32,6 @@ final class TodoStore: ObservableObject {
             todos = snap.todos
             apps = snap.apps
             lastNotified = snap.lastNotified
-        } else {
-            apps = LinkedApp.starter
         }
     }
 
@@ -52,14 +50,10 @@ final class TodoStore: ObservableObject {
         todos.filter(\.done).sorted { ($0.doneAt ?? .distantPast) > ($1.doneAt ?? .distantPast) }
     }
 
-    func pending(for appID: String) -> [TodoItem] {
-        pendingTodos.filter { $0.appID == appID }
-    }
-
-    func add(_ title: String, appID: String?) {
+    func add(_ title: String) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
-        todos.append(TodoItem(title: trimmed, appID: appID))
+        todos.append(TodoItem(title: trimmed))
     }
 
     func toggle(_ id: UUID) {
@@ -68,12 +62,11 @@ final class TodoStore: ObservableObject {
         todos[i].doneAt = todos[i].done ? Date() : nil
     }
 
-    func update(_ id: UUID, title: String, appID: String?) {
+    func update(_ id: UUID, title: String) {
         guard let i = todos.firstIndex(where: { $0.id == id }) else { return }
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
         todos[i].title = trimmed
-        todos[i].appID = appID
     }
 
     func delete(_ id: UUID) {
@@ -92,9 +85,8 @@ final class TodoStore: ObservableObject {
 
     // MARK: 앱
 
-    func app(_ id: String?) -> LinkedApp? {
-        guard let id else { return nil }
-        return apps.first { $0.id == id }
+    func app(_ id: String) -> LinkedApp? {
+        apps.first { $0.id == id }
     }
 
     func addApp(_ app: LinkedApp) {
@@ -111,9 +103,6 @@ final class TodoStore: ObservableObject {
 
     func removeApp(_ id: String) {
         apps.removeAll { $0.id == id }
-        for i in todos.indices where todos[i].appID == id {
-            todos[i].appID = nil
-        }
     }
 
     func moveApps(from source: IndexSet, to destination: Int) {

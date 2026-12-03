@@ -1,8 +1,8 @@
 import AppIntents
 
-/// 단축어에서 고를 수 있는 "연결한 앱".
+/// 단축어에서 고를 수 있는 "할 일이 뜰 앱".
 struct LinkedAppEntity: AppEntity {
-    static var typeDisplayRepresentation: TypeDisplayRepresentation = "연결한 앱"
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "할 일이 뜰 앱"
     static var defaultQuery = LinkedAppQuery()
 
     var id: String
@@ -38,7 +38,7 @@ struct LinkedAppQuery: EntityQuery {
 struct CheckTodosIntent: AppIntent {
     static var title: LocalizedStringResource = "할 일 확인"
     static var description = IntentDescription(
-        "이 앱에 묶어 둔 안 끝난 할 일이 있으면 알림으로 알려줘요. 같은 앱은 30분에 한 번만 알려요."
+        "안 끝난 할 일이 있으면 알림으로 띄워요. 같은 앱은 30분에 한 번만 알려요."
     )
     static var openAppWhenRun = false
 

@@ -3,13 +3,12 @@ import Foundation
 struct TodoItem: Identifiable, Codable, Equatable {
     var id = UUID()
     var title: String
-    var appID: String?
     var done = false
     var createdAt = Date()
     var doneAt: Date?
 }
 
-/// 할 일에 붙이는 "앱 꼬리표". 단축어 자동화에서 이 앱을 고른다.
+/// "할 일이 뜰 앱". 이 앱을 켤 때 남은 할 일 전체를 알림으로 띄운다. 단축어 자동화에서 이 앱을 고른다.
 struct LinkedApp: Identifiable, Codable, Equatable, Hashable {
     var id: String
     var name: String
@@ -33,6 +32,4 @@ extension LinkedApp {
         .init(id: "mail", name: "메일", emoji: "✉️"),
         .init(id: "bank", name: "은행 앱", emoji: "🏦"),
     ]
-
-    static let starter = Array(presets.prefix(3))
 }
